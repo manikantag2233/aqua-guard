@@ -1,0 +1,55 @@
+# Gradle / Android
+.gradle/
+build/
+**/build/
+*.apk
+*.aar
+*.keystore
+local.properties
+.navigation/
+captures/
+.externalNativeBuild
+.cxx/
+*.dSYM/
+
+# IDE / Editor
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Node / Expo / JS
+node_modules/
+.expo/
+.expo-shared/
+web-build/
+dist/
+
+# Python / QA Automation
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+.pytest_cache/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Database files
+*.sqlite
+*.db
