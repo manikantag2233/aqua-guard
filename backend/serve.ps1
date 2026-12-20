@@ -2,6 +2,18 @@ $port = 8000
 $localPath = "c:\Users\manik\OneDrive\Attachments\Desktop\Aqua Guard\backend"
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$port/")
+$listener.Prefixes.Add("http://127.0.0.1:$port/")
+
+# Add all local IPv4 addresses so mobile devices on the same Wi-Fi can connect
+$ips = [System.Net.Dns]::GetHostAddresses([System.Net.Dns]::GetHostName()) | Where-Object { $_.AddressFamily -eq 'InterNetwork' }
+foreach ($ip in $ips) {
+    $prefix = "http://$($ip.IPAddressToString):$port/"
+    if (-not $listener.Prefixes.Contains($prefix)) {
+        try {
+            $listener.Prefixes.Add($prefix)
+        } catch {}
+    }
+}
 
 try {
     $listener.Start()

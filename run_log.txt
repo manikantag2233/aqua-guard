@@ -1,0 +1,5 @@
+===================================================
+  Aqua Guard - Expo Go Wrapper Starter (SDK 58)
+===================================================
+
+[1/2] Starting backend simulation server on port 8000...

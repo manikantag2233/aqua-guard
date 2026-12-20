@@ -1,15 +1,33 @@
 @echo off
+setlocal
+title Aqua Guard Expo Simulator
 echo ===================================================
-echo   Aqua Guard - Expo Go Wrapper Starter
+echo   Aqua Guard - Expo Go Wrapper Starter (SDK 58)
 echo ===================================================
 echo.
-cd expo_wrapper
-echo Installing dependencies (this may take a minute on first run)...
-call npm install
+
+:: Detect Node.js
+set "NODE_EXE=node"
+if exist "C:\Program Files\nodejs\node.exe" (
+    set "NODE_EXE=C:\Program Files\nodejs\node.exe"
+    set "PATH=C:\Program Files\nodejs;%PATH%"
+)
+
+:: Start Backend Simulation Server in a separate window
+echo [1/2] Starting Aqua Guard Simulation Server (Port 8000)...
+start "Aqua Guard Simulation Server (Port 8000)" "%NODE_EXE%" "%~dp0backend\serve.js"
+
+:: Navigate to expo_wrapper
+cd /d "%~dp0expo_wrapper"
+
 echo.
-echo Starting Expo Development Server...
+echo [2/2] Starting Expo Development Server (Metro)...
 echo.
-echo IMPORTANT: Make sure your computer and phone are connected to the SAME Wi-Fi network!
+echo ===================================================
+echo   Please wait a moment for the QR code to appear!
+echo ===================================================
 echo.
-call npx expo start
+
+"%NODE_EXE%" "sync-dashboard.js"
+"%NODE_EXE%" "node_modules\expo\bin\cli" start --tunnel --clear
 pause
